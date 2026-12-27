@@ -48,9 +48,6 @@ export default defineNuxtConfig({
     },
   },
   sentry: {
-    // Netlify does not support the --import CLI flag.
-    // This injects the Sentry server config as a top-level import in the Nitro server entry.
-    autoInjectServerSentry: 'top-level-import',
     sourceMapsUploadOptions: {
       org: "frame-shift-development",
       project: "frame-shifter",
