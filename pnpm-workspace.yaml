@@ -1,0 +1,6 @@
+allowBuilds:
+  '@sentry/cli': true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - ansis@4.6.1
+  - minimatch@11.0.28

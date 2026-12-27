@@ -32,11 +32,10 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: [
-        '@indoorequal/vue-maplibre-gl',
+        'nuxt-maplibre > @indoorequal/vue-maplibre-gl',
+        'nuxt-maplibre > @indoorequal/vue-maplibre-gl > maplibre-gl',
         'date-fns',
         '@sentry/nuxt',
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
       ],
     },
   },

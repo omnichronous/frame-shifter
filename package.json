@@ -2,18 +2,10 @@
   "name": "frame-shifter-v2",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@10.27.0",
-  "pnpm": {
-    "overrides": {
-      "@nuxt/cli": "3.32.0",
-      "crossws": "0.3.5"
-    },
-    "onlyBuiltDependencies": [
-      "@parcel/watcher",
-      "@sentry/cli",
-      "esbuild"
-    ]
+  "engines": {
+    "node": "22.24.0"
   },
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -31,19 +23,20 @@
   "dependencies": {
     "@nuxtjs/tailwindcss": "6.14.0",
     "@sentry/nuxt": "10.70.0",
-    "date-fns": "4.1.0",
-    "nuxt": "4.2.2",
+    "date-fns": "4.4.0",
+    "maplibre-gl": "^5.15.0",
+    "nuxt": "4.7.1",
     "nuxt-maplibre": "1.2.2",
-    "papaparse": "5.5.3",
-    "vue": "3.5.33"
+    "papaparse": "5.7.2",
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "@nuxt/test-utils": "4.0.2",
-    "@playwright/test": "1.59.1",
-    "@types/papaparse": "5.5.2",
-    "@vue/test-utils": "2.4.8",
+    "@nuxt/test-utils": "4.5.0",
+    "@playwright/test": "1.66.1",
+    "@types/papaparse": "5.5.3",
+    "@vue/test-utils": "2.6.0",
     "happy-dom": "20.9.0",
-    "playwright-core": "1.59.1",
+    "playwright-core": "1.66.1",
     "vitest": "4.1.5"
   }
 }
