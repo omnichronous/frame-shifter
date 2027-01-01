@@ -34,7 +34,9 @@ describe('server airport lookup and flights BFF', () => {
       fn: T,
       opts: { maxAge?: number, name?: string, getKey?: (...args: string[]) => string },
     ) => {
-      capturedCacheOptions = opts
+      if (opts.name === 'tequila-flights') {
+        capturedCacheOptions = opts
+      }
       return fn
     })
   })

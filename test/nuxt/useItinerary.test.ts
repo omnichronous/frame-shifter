@@ -35,4 +35,24 @@ describe('useItinerary', () => {
     addDestination('CDG', '04/01/2026', 49.01, 2.55)
     expect(currentOrigin.value).toBe('CDG')
   })
+
+  it('clears isFinished when setOrigin, addDestination, or undoLast is called', () => {
+    const { isFinished, setOrigin, addDestination, markAsFinished, undoLast } = useItinerary()
+
+    setOrigin('LHR', '01/01/2026', 51.47, -0.46)
+    addDestination('CDG', '04/01/2026', 49.01, 2.55)
+    markAsFinished()
+    expect(isFinished.value).toBe(true)
+
+    undoLast()
+    expect(isFinished.value).toBe(false)
+
+    markAsFinished()
+    addDestination('CDG', '04/01/2026', 49.01, 2.55)
+    expect(isFinished.value).toBe(false)
+
+    markAsFinished()
+    setOrigin('AMS', '01/02/2026', 52.31, 4.76)
+    expect(isFinished.value).toBe(false)
+  })
 })
