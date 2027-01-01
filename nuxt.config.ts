@@ -48,11 +48,9 @@ export default defineNuxtConfig({
     },
   },
   sentry: {
-    sourceMapsUploadOptions: {
-      org: "frame-shift-development",
-      project: "frame-shifter",
-      authToken: process.env.SENTRY_AUTH_TOKEN,
-    },
+    org: "frame-shift-development",
+    project: "frame-shifter",
+    authToken: process.env.SENTRY_AUTH_TOKEN,
   },
 
 })
