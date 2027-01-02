@@ -36,16 +36,16 @@ test.describe('Map flow', () => {
 
   test('select origin via search', async ({ page, goto }) => {
     await goto('/map', { waitUntil: 'hydration' })
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
-    await expect(page.locator('input[readonly]')).toHaveValue('LHR')
+    await expect(page.getByTestId('current-origin')).toHaveText('LHR')
   })
 
   test('full journey: origin -> destination -> finish', async ({ page, goto }) => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Verify Finish is disabled with 1 leg
@@ -62,7 +62,7 @@ test.describe('Map flow', () => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Click CDG marker
@@ -73,14 +73,14 @@ test.describe('Map flow', () => {
     
     // Verify we're back to 1 leg (origin only)
     await expect(page.getByRole('button', { name: 'Finish' })).toBeDisabled()
-    await expect(page.locator('input[readonly]')).toHaveValue('LHR')
+    await expect(page.getByTestId('current-origin')).toHaveText('LHR')
   })
 
   test('finish button enters finished state then navigates on second click', async ({ page, goto }) => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Click CDG marker
@@ -104,7 +104,7 @@ test.describe('Map flow', () => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Click CDG marker to create a 2-leg itinerary
@@ -122,25 +122,25 @@ test.describe('Map flow', () => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Verify origin is set
-    await expect(page.locator('input[readonly]')).toHaveValue('LHR')
+    await expect(page.getByTestId('current-origin')).toHaveText('LHR')
     
-    // Click clear button (✕)
-    await page.getByRole('button', { name: '✕' }).click()
+    // Click clear button
+    await page.getByRole('button', { name: 'Remove last stop' }).click()
     
     // Verify origin is cleared and search input is back
-    await expect(page.getByPlaceholder('Search airports...')).toBeVisible()
-    await expect(page.locator('input[readonly]')).not.toBeVisible()
+    await expect(page.getByPlaceholder('Where are you flying from?')).toBeVisible()
+    await expect(page.getByTestId('current-origin')).not.toBeVisible()
   })
 
   test('keyboard shortcut backspace triggers undo', async ({ page, goto }) => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Click CDG marker
@@ -166,7 +166,7 @@ test.describe('Map flow', () => {
     await expect(datePicker).toHaveValue('2026-02-10')
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Date should remain the same after setting origin
@@ -181,7 +181,7 @@ test.describe('Map flow', () => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Add first destination (CDG)
@@ -205,7 +205,7 @@ test.describe('Map flow', () => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Add destination
@@ -217,7 +217,7 @@ test.describe('Map flow', () => {
     await page.waitForLoadState('domcontentloaded')
     
     // State should persist - origin should still be set and finish enabled
-    await expect(page.locator('input[readonly]')).toHaveValue('CDG')
+    await expect(page.getByTestId('current-origin')).toHaveText('CDG')
     await expect(page.getByRole('button', { name: 'Finish' })).toBeEnabled()
   })
 
@@ -225,7 +225,7 @@ test.describe('Map flow', () => {
     await goto('/map', { waitUntil: 'hydration' })
     
     // Select origin (LHR: lat 51.47, lng -0.46)
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     
     // Verify map centered on origin
@@ -242,7 +242,7 @@ test.describe('Map flow', () => {
 // Helper: build a 2-leg route (LHR -> CDG) and click Finish -> "End in CDG"
 async function buildAndFinishRoute(page: Page, goto: (url: string, options?: any) => Promise<any>) {
   await goto('/map', { waitUntil: 'hydration' })
-  await page.getByPlaceholder('Search airports...').fill('London')
+  await page.getByPlaceholder('Where are you flying from?').fill('London')
   await page.getByRole('button', { name: /LHR/ }).click()
   await page.getByRole('button', { name: 'Select CDG for €120' }).click()
   await page.getByRole('button', { name: 'Finish' }).click()
@@ -282,7 +282,7 @@ test.describe('Finished route state', () => {
   test('route markers show icons and numbers', async ({ page, goto }) => {
     // Build a 3-leg route: LHR -> CDG -> AMS
     await goto('/map', { waitUntil: 'hydration' })
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     await page.getByRole('button', { name: 'Select CDG for €120' }).click()
     await page.getByRole('button', { name: 'Select AMS for €95' }).click()
@@ -325,7 +325,7 @@ test.describe('Finished route state', () => {
   test('undo exits finished state regardless of remaining legs', async ({ page, goto }) => {
     // Build a 3-leg route: LHR -> CDG -> AMS, then finish
     await goto('/map', { waitUntil: 'hydration' })
-    await page.getByPlaceholder('Search airports...').fill('London')
+    await page.getByPlaceholder('Where are you flying from?').fill('London')
     await page.getByRole('button', { name: /LHR/ }).click()
     await page.getByRole('button', { name: 'Select CDG for €120' }).click()
     await page.getByRole('button', { name: 'Select AMS for €95' }).click()
