@@ -9,7 +9,7 @@ definePageMeta({
 type LngLat = [number, number]
 
 // Date state before origin is set
-const pendingDate = ref('2026-09-13')
+const pendingDate = ref('2027-01-27')
 
 const MARKER_BASE_CLASS = 'rounded-full transition-transform hover:scale-110 cursor-pointer shadow-md border-2 border-white'
 const MARKER_PRICE_CLASS = 'px-2 py-1 text-xs font-semibold whitespace-nowrap'
@@ -121,7 +121,7 @@ const handleSearchBlur = () => {
 }
 
 // Fetch destinations based on current origin (only when origin is set)
-const { data: destinations, status: destinationStatus, error: destinationError, execute: fetchDestinations } = await useAPI('/flights', {
+const { data: destinations, status: destinationStatus, error: destinationError, execute: fetchDestinations } = await useFetch<AirportWithPrices[]>('/api/flights', {
   server: false,
   query: computed(() => ({
     origin: currentOrigin.value,

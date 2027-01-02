@@ -21,10 +21,8 @@ const tripRequests: TripRequest[] = legs.value.slice(0, -1).map((leg, i) => {
   }
 }).filter((req): req is TripRequest => req !== null)
 
-// Fetch booking options from /trips endpoint
-const config = useRuntimeConfig()
-const { data: tripData, error, pending } = useLazyFetch<TripResponse>('/trips', {
-  baseURL: config.public.n8nApi,
+// Fetch booking options from /api/trips endpoint
+const { data: tripData, error, pending } = useLazyFetch<TripResponse>('/api/trips', {
   method: 'POST',
   body: { requests: tripRequests },
 })

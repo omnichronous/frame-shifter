@@ -5,6 +5,8 @@ export default defineNuxtConfig({
   modules: ['@sentry/nuxt/module', 'nuxt-maplibre', '@nuxtjs/tailwindcss', '@nuxt/test-utils/module'],
 
   runtimeConfig: {
+    tequilaApiKey: '', // set via NUXT_TEQUILA_API_KEY env var
+    tequilaMultiApiKey: '', // set via NUXT_TEQUILA_MULTI_API_KEY env var
     public: {
       n8nApi: '', // set via NUXT_PUBLIC_N8N_API env var
       sentryEnvironment: process.env.CONTEXT === 'production'

@@ -15,6 +15,7 @@ export const useItinerary = () => {
   const isFinished = useCookie<boolean>('itinerary-finished', {
     default: () => false,
     watch: true,
+    maxAge: 60 * 10,
   })
 
   const origin = computed(() => legs.value[0] ?? null)
@@ -37,18 +38,21 @@ export const useItinerary = () => {
   })
 
   const setOrigin = (code: string, date: string, lat: number, lng: number) => {
+    clearFinished()
     legs.value = [{ code, date, lat, lng }]
   }
 
   const addDestination = (code: string, date: string, lat: number, lng: number) => {
-    legs.value.push({ code, date, lat, lng })
+    clearFinished()
+    legs.value = [...legs.value, { code, date, lat, lng }]
   }
 
   const updateCurrentOriginDate = (date: string) => {
-    const lastLeg = legs.value[legs.value.length - 1]
-    if (lastLeg) {
-      lastLeg.date = date
-    }
+    if (legs.value.length === 0) return
+    const lastIndex = legs.value.length - 1
+    legs.value = legs.value.map((leg, index) =>
+      index === lastIndex ? { ...leg, date } : leg,
+    )
   }
 
   const markAsFinished = () => {
@@ -61,10 +65,8 @@ export const useItinerary = () => {
 
   const undoLast = () => {
     if (legs.value.length > 0) {
-      if (isFinished.value) {
-        clearFinished()
-      }
-      legs.value.pop()
+      clearFinished()
+      legs.value = legs.value.slice(0, -1)
     }
   }
 
